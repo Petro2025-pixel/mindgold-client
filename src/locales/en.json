@@ -330,6 +330,7 @@
     "successMsg": "Successfully added! ID: {{id}}",
     "errorMsg": "Failed to submit.",
     "myRecent": "My Recent Submissions",
-    "noRecent": "You haven't added anything yet."
+    "noRecent": "You haven't added anything yet.",
+    "gender": "Article / Gender"
   }
 }

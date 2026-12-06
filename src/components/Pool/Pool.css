@@ -160,3 +160,23 @@
         grid-template-columns: 1fr;
     }
 }
+
+.text-der {
+    color: #4a90e2 !important;
+    font-weight: bold;
+}
+
+.text-die {
+    color: #ff6b81 !important;
+    font-weight: bold;
+}
+
+.text-das {
+    color: #2ecc71 !important;
+    font-weight: bold;
+}
+
+.text-die_pl {
+    color: #ffffff !important;
+    font-weight: bold;
+}

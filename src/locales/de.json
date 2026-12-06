@@ -328,6 +328,7 @@
     "submitBtn": "Zum Pool hinzufügen",
     "submitting": "Wird gesendet...",
     "successMsg": "Erfolgreich hinzugefügt! ID: {{id}}",
-    "errorMsg": "Fehler beim Senden."
+    "errorMsg": "Fehler beim Senden.",
+    "gender": "Artikel / Genus"
   }
 }

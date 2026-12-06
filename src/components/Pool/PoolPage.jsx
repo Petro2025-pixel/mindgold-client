@@ -65,6 +65,7 @@ export default function PoolPage() {
       term: form.term,
       translation: form.translationUk ? { uk: form.translationUk } : {},
       relations: relations,
+      gender: form.gender || null,
     };
 
     try {
@@ -173,6 +174,22 @@ export default function PoolPage() {
               onChange={(e) => setForm({ ...form, term: e.target.value })}
             />
           </div>
+
+          {form.domain === "natural" && (
+            <div className="pool-form-group">
+              <label>{t("pool.gender", "Артикль / Рід")}</label>
+              <select
+                value={form.gender || ""}
+                onChange={(e) => setForm({ ...form, gender: e.target.value })}
+              >
+                <option value="">Без артикля</option>
+                <option value="der">der (Чоловічий)</option>
+                <option value="die">die (Жіночий)</option>
+                <option value="das">das (Середній)</option>
+                <option value="die_pl">die (Множина)</option>
+              </select>
+            </div>
+          )}
 
           {/* Translation (only for natural languages) */}
           {form.domain === "natural" && (
