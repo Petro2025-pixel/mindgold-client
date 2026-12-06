@@ -31,21 +31,29 @@ export default function DictionaryPage() {
 
   /**
    * Fetches submissions from the API.
+   * Automatically sets the language filter if all loaded items share the same language.
    */
-  const fetchItems = () => {
+  useEffect(() => {
     setLoading(true);
     apiFetch("/submissions")
       .then((r) => {
         if (!r.ok) throw new Error("Failed to load dictionary");
         return r.json();
       })
-      .then((data) => setItems(data.items || []))
+      .then((data) => {
+        const loadedItems = data.items || [];
+        setItems(loadedItems);
+
+        // Auto-select language if the dictionary contains only one unique language
+        if (loadedItems.length > 0) {
+          const uniqueLangs = [...new Set(loadedItems.map((i) => i.lang))];
+          if (uniqueLangs.length === 1) {
+            setFilterLang(uniqueLangs[0]);
+          }
+        }
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  };
-
-  useEffect(() => {
-    fetchItems();
   }, []);
 
   /**
