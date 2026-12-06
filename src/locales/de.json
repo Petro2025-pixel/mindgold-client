@@ -339,7 +339,12 @@
     "addedSuccess": "Erfolgreich hinzugefügt:",
     "idLabel": "ID",
     "category": "Kategorie / Thema",
-    "allCategories": "Alle Kategorien"
+    "allCategories": "Alle Kategorien",
+    "editTitle": "Begriff bearbeiten",
+    "editSubtitle": "Aktualisieren Sie die Details dieses Begriffs.",
+    "saveBtn": "Änderungen speichern",
+    "updatedSuccess": "Erfolgreich aktualisiert:",
+    "loading": "Wird geladen..."
   },
   "dictionary": {
     "loading": "Wörterbuch wird geladen...",

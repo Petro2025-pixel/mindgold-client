@@ -342,7 +342,12 @@
     "addedSuccess": "Успішно додано:",
     "idLabel": "ID",
     "category": "Категорія / Тема",
-    "allCategories": "Всі категорії"
+    "allCategories": "Всі категорії",
+    "editTitle": "Редагувати термін",
+    "editSubtitle": "Оновіть деталі цього терміна.",
+    "saveBtn": "Зберегти зміни",
+    "updatedSuccess": "Успішно оновлено:",
+    "loading": "Завантаження..."
   },
   "dictionary": {
     "loading": "Завантаження словника...",

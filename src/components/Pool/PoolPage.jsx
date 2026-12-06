@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { apiFetch } from "../../api/client";
-import { Breadcrumb } from "../Breadcrumb/Breadcrumb";
+import { useSearchParams } from "react-router-dom";
 import "./Pool.css";
 
 /**
- * PoolPage component allows authenticated users to submit new dictionary entries.
- * Dynamically adjusts the relation form based on the selected domain (natural vs programming).
+ * PoolPage component allows authenticated users to submit or edit dictionary entries.
+ * Detects edit mode via the `?edit=ID` URL parameter.
  *
  * @component
  * @returns {JSX.Element} The rendered Pool page.
@@ -16,6 +16,10 @@ export default function PoolPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
 
+  const [searchParams] = useSearchParams();
+  const editId = searchParams.get("edit");
+  const isEditing = !!editId;
+
   const [form, setForm] = useState({
     domain: "natural",
     lang: "de",
@@ -23,9 +27,7 @@ export default function PoolPage() {
     translationUk: "",
     gender: "",
     category: "general",
-    // For natural language
     synonymTarget: "",
-    // For programming
     equivalentTarget: "",
     equivalentLang: "js",
     equivalentType: "EQUIVALENT_IN",
@@ -33,6 +35,35 @@ export default function PoolPage() {
 
   const [status, setStatus] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLoadingData, setIsLoadingData] = useState(false);
+
+  // Load existing data if in edit mode
+  useEffect(() => {
+    if (editId) {
+      setIsLoadingData(true);
+      apiFetch(`/submissions/${editId}`)
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to load entry");
+          return res.json();
+        })
+        .then((data) => {
+          setForm({
+            domain: data.domain || "natural",
+            lang: data.lang || "de",
+            term: data.term || "",
+            translationUk: data.translation?.uk || "",
+            gender: data.gender || "",
+            category: data.category || "general",
+            synonymTarget: data.relations?.[0]?.target || "",
+            equivalentTarget: "",
+            equivalentLang: "js",
+            equivalentType: "EQUIVALENT_IN",
+          });
+        })
+        .catch((err) => setStatus({ type: "error", text: err.message }))
+        .finally(() => setIsLoadingData(false));
+    }
+  }, [editId]);
 
   if (!user) {
     return (
@@ -49,7 +80,6 @@ export default function PoolPage() {
     setStatus(null);
     setIsSubmitting(true);
 
-    // Construct relations based on the domain
     let relations = [];
     if (form.domain === "natural" && form.synonymTarget.trim()) {
       relations.push({ type: "SYNONYM", target: form.synonymTarget.trim() });
@@ -72,8 +102,11 @@ export default function PoolPage() {
     };
 
     try {
-      const res = await apiFetch("/submissions", {
-        method: "POST",
+      const method = isEditing ? "PUT" : "POST";
+      const url = isEditing ? `/submissions/${editId}` : "/submissions";
+
+      const res = await apiFetch(url, {
+        method: method,
         body: JSON.stringify(payload),
       });
 
@@ -81,23 +114,30 @@ export default function PoolPage() {
         const errorData = await res.json();
         throw new Error(errorData.message || "Server error");
       }
+
       const data = await res.json();
+
       setStatus({
         type: "success",
-        text: "Success", // fallback
+        text: isEditing
+          ? t("pool.updatedSuccess", "Successfully updated!")
+          : "Success",
         term: form.term,
-        id: data.id,
+        id: data.id || data.doc?._id || editId,
       });
 
-      // Reset form fields
-      setForm({
-        ...form,
-        term: "",
-        translationUk: "",
-        gender: "",
-        synonymTarget: "",
-        equivalentTarget: "",
-      });
+      if (!isEditing) {
+        // Reset form fields only if creating new
+        setForm({
+          ...form,
+          term: "",
+          translationUk: "",
+          gender: "",
+          category: "general",
+          synonymTarget: "",
+          equivalentTarget: "",
+        });
+      }
     } catch (err) {
       setStatus({
         type: "error",
@@ -108,27 +148,35 @@ export default function PoolPage() {
     }
   };
 
+  if (isLoadingData) {
+    return (
+      <div className="pool-page">
+        <div className="pool-status">{t("pool.loading", "Loading...")}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="pool-page">
-      {/* <Breadcrumb
-        items={[{ label: t("menu.pool.title", "Pool"), to: "/pool" }]}
-      /> */}
-
       <header className="pool-header">
         <h1 className="pool-title">
-          📚 {t("pool.title", "Contribution Pool")}
+          📚{" "}
+          {isEditing
+            ? t("pool.editTitle", "Edit Term")
+            : t("pool.title", "Contribution Pool")}
         </h1>
         <p className="pool-subtitle">
-          {t(
-            "pool.subtitle",
-            "Add a new term or concept. It will be reviewed by an admin.",
-          )}
+          {isEditing
+            ? t("pool.editSubtitle", "Update the details of this term.")
+            : t(
+                "pool.subtitle",
+                "Add a new term or concept. It will be reviewed by an admin.",
+              )}
         </p>
       </header>
 
       <div className="pool-card-container">
         <form className="pool-form" onSubmit={handleSubmit}>
-          {/* Domain Selection */}
           <div className="pool-form-row">
             <div className="pool-form-group">
               <label>{t("pool.domain", "Domain")}</label>
@@ -145,7 +193,6 @@ export default function PoolPage() {
               </select>
             </div>
 
-            {/* Language Selection */}
             <div className="pool-form-group">
               <label>{t("pool.lang", "Language")}</label>
               <select
@@ -162,7 +209,6 @@ export default function PoolPage() {
             </div>
           </div>
 
-          {/* Term */}
           <div className="pool-form-group">
             <label>{t("pool.term", "Term / Word")} *</label>
             <input
@@ -178,7 +224,6 @@ export default function PoolPage() {
             />
           </div>
 
-          {/* Category */}
           <div className="pool-form-group">
             <label>{t("pool.category", "Category / Topic")}</label>
             <input
@@ -205,7 +250,6 @@ export default function PoolPage() {
             </div>
           )}
 
-          {/* Translation (only for natural languages) */}
           {form.domain === "natural" && (
             <div className="pool-form-group">
               <label>{t("pool.translation", "Translation (Ukrainian)")}</label>
@@ -220,12 +264,10 @@ export default function PoolPage() {
             </div>
           )}
 
-          {/* Dynamic Relations Section */}
           <div className="pool-relations-box">
             <h3 className="pool-relations-title">
               {t("pool.relationsTitle", "Link to another concept")}
             </h3>
-
             {form.domain === "natural" ? (
               <div className="pool-form-group">
                 <label>{t("pool.synonym", "Synonym / See also")}</label>
@@ -292,16 +334,21 @@ export default function PoolPage() {
           >
             {isSubmitting
               ? t("pool.submitting", "Submitting...")
-              : t("pool.submitBtn", "Add to Pool")}
+              : isEditing
+                ? t("pool.saveBtn", "Save Changes")
+                : t("pool.submitBtn", "Add to Pool")}
           </button>
 
           {status && (
             <div className={`pool-status ${status.type}`}>
               {status.type === "success" ? (
                 <span>
-                  ✅ {t("pool.addedSuccess", "Successfully added:")}{" "}
-                  <strong>{status.term}</strong> ({t("pool.idLabel", "ID")}:{" "}
-                  {status.id})
+                  ✅{" "}
+                  {isEditing
+                    ? t("pool.updatedSuccess", "Successfully updated:")
+                    : t("pool.addedSuccess", "Successfully added:")}{" "}
+                  <strong>{status.term}</strong>
+                  {!isEditing && ` (${t("pool.idLabel", "ID")}: ${status.id})`}
                 </span>
               ) : (
                 status.text

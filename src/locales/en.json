@@ -341,7 +341,12 @@
     "addedSuccess": "Successfully added:",
     "idLabel": "ID",
     "category": "Category / Topic",
-    "allCategories": "All categories"
+    "allCategories": "All categories",
+    "editTitle": "Edit Term",
+    "editSubtitle": "Update the details of this term.",
+    "saveBtn": "Save Changes",
+    "updatedSuccess": "Successfully updated:",
+    "loading": "Loading..."
   },
   "dictionary": {
     "loading": "Loading dictionary...",

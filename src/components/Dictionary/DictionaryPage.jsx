@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { apiFetch } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import { Breadcrumb } from "../Breadcrumb/Breadcrumb";
 import { Modal } from "../Modal/Modal";
+
 import "./Dictionary.css";
 
 /**
@@ -16,6 +18,7 @@ import "./Dictionary.css";
 export default function DictionaryPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -225,6 +228,13 @@ export default function DictionaryPage() {
                         ✅ {t("dictionary.pending", "Pending")}
                       </button>
                     )}
+                    <button
+                      className="btn-edit"
+                      onClick={() => navigate(`/pool?edit=${item._id}`)}
+                      title={t("dictionary.edit", "Edit")}
+                    >
+                      ✏️
+                    </button>
                     <button
                       className="btn-delete"
                       onClick={() => setDeleteTarget(item)}
