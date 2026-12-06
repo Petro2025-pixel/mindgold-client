@@ -270,8 +270,23 @@ export default function DictionaryPage() {
                       <button
                         key={idx}
                         className="dict-relation-chip"
-                        onClick={() => setSearchTerm(rel.target)}
-                        title={t("dictionary.clickToSearch", "Click to search")}
+                        onClick={() => {
+                          const existing = items.find(
+                            (i) =>
+                              i.term.toLowerCase() === rel.target.toLowerCase(),
+                          );
+                          if (existing) {
+                            navigate(`/pool?edit=${existing._id}`);
+                          } else {
+                            navigate("/pool", {
+                              state: { prefillTerm: rel.target },
+                            });
+                          }
+                        }}
+                        title={t(
+                          "dictionary.clickToSearch",
+                          "Click to open or create",
+                        )}
                       >
                         {rel.type === "SYNONYM" ? "🟰" : "🔗"} {rel.target}
                       </button>

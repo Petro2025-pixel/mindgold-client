@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { apiFetch } from "../../api/client";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import "./Pool.css";
 
 /**
@@ -15,6 +15,7 @@ import "./Pool.css";
 export default function PoolPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const location = useLocation();
 
   const [searchParams] = useSearchParams();
   const editId = searchParams.get("edit");
@@ -23,7 +24,7 @@ export default function PoolPage() {
   const [form, setForm] = useState({
     domain: "natural",
     lang: "de",
-    term: "",
+    term: location.state?.prefillTerm || "",
     translationUk: "",
     gender: "",
     category: "general",
