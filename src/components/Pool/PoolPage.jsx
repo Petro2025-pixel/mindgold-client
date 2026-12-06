@@ -65,6 +65,7 @@ export default function PoolPage() {
       domain: form.domain,
       lang: form.lang,
       term: form.term,
+      category: form.category || "general",
       translation: form.translationUk ? { uk: form.translationUk } : {},
       relations: relations,
       gender: form.gender || null,

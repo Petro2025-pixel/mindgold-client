@@ -341,7 +341,8 @@
     "gender": "Артикль / Рід",
     "addedSuccess": "Успішно додано:",
     "idLabel": "ID",
-    "category": "Категорія / Тема"
+    "category": "Категорія / Тема",
+    "allCategories": "Всі категорії"
   },
   "dictionary": {
     "loading": "Завантаження словника...",

@@ -300,3 +300,14 @@
         grid-template-columns: 1fr;
     }
 }
+
+.dict-category-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: #a8a8bc;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-left: auto;
+    margin-right: 8px;
+}

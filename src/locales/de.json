@@ -338,7 +338,8 @@
     "gender": "Artikel / Genus",
     "addedSuccess": "Erfolgreich hinzugefügt:",
     "idLabel": "ID",
-    "category": "Kategorie / Thema"
+    "category": "Kategorie / Thema",
+    "allCategories": "Alle Kategorien"
   },
   "dictionary": {
     "loading": "Wörterbuch wird geladen...",

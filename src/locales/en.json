@@ -340,7 +340,8 @@
     "gender": "Article / Gender",
     "addedSuccess": "Successfully added:",
     "idLabel": "ID",
-    "category": "Category / Topic"
+    "category": "Category / Topic",
+    "allCategories": "All categories"
   },
   "dictionary": {
     "loading": "Loading dictionary...",

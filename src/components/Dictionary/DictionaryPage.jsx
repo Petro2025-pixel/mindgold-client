@@ -24,6 +24,7 @@ export default function DictionaryPage() {
   // Filters & View Modes
   const [searchTerm, setSearchTerm] = useState("");
   const [filterLang, setFilterLang] = useState("");
+  const [filterCategory, setFilterCategory] = useState("");
   const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
 
   // Modal State for Deletion
@@ -87,16 +88,21 @@ export default function DictionaryPage() {
       alert(`Approve failed: ${err.message}`);
     }
   };
-
+  const uniqueCategories = [
+    ...new Set(items.map((i) => i.category).filter(Boolean)),
+  ];
   // Filter items based on search and language
   const filteredItems = items.filter((item) => {
     const matchesLang = filterLang ? item.lang === filterLang : true;
+    const matchesCategory = filterCategory
+      ? item.category === filterCategory
+      : true;
     const matchesSearch = searchTerm
       ? item.term.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (item.translation?.uk &&
           item.translation.uk.toLowerCase().includes(searchTerm.toLowerCase()))
       : true;
-    return matchesLang && matchesSearch;
+    return matchesLang && matchesCategory && matchesSearch;
   });
 
   if (loading)
@@ -158,6 +164,22 @@ export default function DictionaryPage() {
           <option value="python">Python</option>
         </select>
 
+        {/* Category Filter (НОВОЕ) */}
+        <select
+          value={filterCategory}
+          onChange={(e) => setFilterCategory(e.target.value)}
+          className="dict-select"
+        >
+          <option value="">
+            {t("dictionary.allCategories", "All categories")}
+          </option>
+          {uniqueCategories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </select>
+
         <div className="view-toggle">
           <button
             className={viewMode === "grid" ? "active" : ""}
@@ -187,8 +209,11 @@ export default function DictionaryPage() {
             >
               <div className="dict-card-header">
                 <span className="dict-badge">{item.lang.toUpperCase()}</span>
+                {/* Показываем категорию, если она есть */}
+                {item.category && item.category !== "general" && (
+                  <span className="dict-category-badge">{item.category}</span>
+                )}
 
-                {/* Admin Actions */}
                 {user?.role === "admin" && (
                   <div className="dict-actions">
                     {item.status === "pending" && (
@@ -225,7 +250,6 @@ export default function DictionaryPage() {
                 )}
               </div>
 
-              {/* Clickable Relations */}
               {item.relations && item.relations.length > 0 && (
                 <div className="dict-card-footer">
                   <span className="dict-relations-label">
