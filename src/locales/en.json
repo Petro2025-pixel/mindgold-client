@@ -70,6 +70,12 @@
       "title": "Contribution Pool",
       "desc": "Add new terms, link concepts, and build your own dictionary.",
       "action": "Open Pool"
+    },
+    "dictionary": {
+      "badge": "Vocabulary",
+      "title": "My Dictionary",
+      "desc": "Browse added words and their connections.",
+      "action": "Open Dictionary"
     }
   },
   "footer": {
@@ -334,5 +340,11 @@
     "gender": "Article / Gender",
     "addedSuccess": "Successfully added:",
     "idLabel": "ID"
+  },
+  "dictionary": {
+    "loading": "Loading dictionary...",
+    "empty": "Your dictionary is empty. Add some words in the Pool!",
+    "allLangs": "All languages",
+    "relations": "Relations:"
   }
 }

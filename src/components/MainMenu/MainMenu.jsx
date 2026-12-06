@@ -69,6 +69,14 @@ export const MainMenu = ({ onNavigate }) => {
       actionText: t("menu.pool.action"),
       route: "/pool",
     },
+    {
+      id: "dictionary",
+      badge: t("menu.dictionary.badge", "Словник"),
+      title: t("menu.dictionary.title", "Мій Словник"),
+      desc: t("menu.dictionary.desc", "Перегляд доданих слів та зв'язків"),
+      actionText: t("menu.dictionary.action", "Відкрити"),
+      route: "/dictionary",
+    },
   ];
 
   return (

@@ -108,9 +108,9 @@ export default function PoolPage() {
 
   return (
     <div className="pool-page">
-      <Breadcrumb
+      {/* <Breadcrumb
         items={[{ label: t("menu.pool.title", "Pool"), to: "/pool" }]}
-      />
+      /> */}
 
       <header className="pool-header">
         <h1 className="pool-title">

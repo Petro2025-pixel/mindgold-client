@@ -1,0 +1,159 @@
+.dict-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+    color: #e0e0ec;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dict-header {
+    margin-bottom: 24px;
+}
+
+.dict-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #f1c40f;
+    margin: 0 0 8px;
+}
+
+.dict-subtitle {
+    font-size: 0.95rem;
+    color: #8a8da0;
+    margin: 0;
+}
+
+.dict-filters {
+    margin-bottom: 24px;
+}
+
+.dict-filters select {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(0, 210, 255, 0.25);
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.dict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dict-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s ease;
+}
+
+.dict-card:hover {
+    border-color: rgba(241, 196, 15, 0.5);
+    transform: translateY(-2px);
+}
+
+.dict-card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.dict-badge {
+    background: rgba(0, 210, 255, 0.1);
+    color: #00d2ff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.dict-status-badge {
+    color: #8a8da0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.dict-term {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.dict-translation {
+    font-size: 1rem;
+    color: #a8a8bc;
+    margin: 0 0 12px 0;
+    font-style: italic;
+}
+
+.dict-definition {
+    font-size: 0.9rem;
+    color: #8a8da0;
+    line-height: 1.4;
+    margin: 0 0 16px 0;
+}
+
+.dict-card-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 12px;
+}
+
+.dict-relations-label {
+    font-size: 0.8rem;
+    color: #8a8da0;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.dict-relations-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dict-relation-chip {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: #e0e0ec;
+}
+
+/* Colors for Genders */
+.text-der {
+    color: #4a90e2 !important;
+}
+
+.text-die {
+    color: #ff6b81 !important;
+}
+
+.text-das {
+    color: #2ecc71 !important;
+}
+
+.text-die_pl {
+    color: #ffffff !important;
+}
+
+.text-default {
+    color: #e0e0ec !important;
+}
+
+.dict-status {
+    text-align: center;
+    padding: 40px;
+    color: #8a8da0;
+}
+
+.dict-status.error {
+    color: #ff6b81;
+}
