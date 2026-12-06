@@ -346,7 +346,12 @@
     "editSubtitle": "Update the details of this term.",
     "saveBtn": "Save Changes",
     "updatedSuccess": "Successfully updated:",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "genderNone": "No article",
+    "genderDer": "der (Masculine)",
+    "genderDie": "die (Feminine)",
+    "genderDas": "das (Neuter)",
+    "genderPl": "die (Plural)"
   },
   "dictionary": {
     "loading": "Loading dictionary...",

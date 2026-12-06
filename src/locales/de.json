@@ -344,7 +344,12 @@
     "editSubtitle": "Aktualisieren Sie die Details dieses Begriffs.",
     "saveBtn": "Änderungen speichern",
     "updatedSuccess": "Erfolgreich aktualisiert:",
-    "loading": "Wird geladen..."
+    "loading": "Wird geladen...",
+    "genderNone": "Ohne Artikel",
+    "genderDer": "der (Maskulinum)",
+    "genderDie": "die (Femininum)",
+    "genderDas": "das (Neutrum)",
+    "genderPl": "die (Plural)"
   },
   "dictionary": {
     "loading": "Wörterbuch wird geladen...",

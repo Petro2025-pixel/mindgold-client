@@ -241,11 +241,19 @@ export default function PoolPage() {
                 value={form.gender || ""}
                 onChange={(e) => setForm({ ...form, gender: e.target.value })}
               >
-                <option value="">Без артикля</option>
-                <option value="der">der (Чоловічий)</option>
-                <option value="die">die (Жіночий)</option>
-                <option value="das">das (Середній)</option>
-                <option value="die_pl">die (Множина)</option>
+                <option value="">{t("pool.genderNone", "No article")}</option>
+                <option value="der">
+                  {t("pool.genderDer", "der (Masculine)")}
+                </option>
+                <option value="die">
+                  {t("pool.genderDie", "die (Feminine)")}
+                </option>
+                <option value="das">
+                  {t("pool.genderDas", "das (Neuter)")}
+                </option>
+                <option value="die_pl">
+                  {t("pool.genderPl", "die (Plural)")}
+                </option>
               </select>
             </div>
           )}

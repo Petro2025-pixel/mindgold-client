@@ -347,7 +347,12 @@
     "editSubtitle": "Оновіть деталі цього терміна.",
     "saveBtn": "Зберегти зміни",
     "updatedSuccess": "Успішно оновлено:",
-    "loading": "Завантаження..."
+    "loading": "Завантаження...",
+    "genderNone": "Без артикля",
+    "genderDer": "der (Чоловічий)",
+    "genderDie": "die (Жіночий)",
+    "genderDas": "das (Середній)",
+    "genderPl": "die (Множина)"
   },
   "dictionary": {
     "loading": "Завантаження словника...",
