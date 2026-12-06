@@ -332,6 +332,8 @@
     "submitting": "Відправка...",
     "successMsg": "Успішно додано! ID: {{id}}",
     "errorMsg": "Помилка при відправці.",
-    "gender": "Артикль / Рід"
+    "gender": "Артикль / Рід",
+    "addedSuccess": "Успішно додано:",
+    "idLabel": "ID"
   }
 }

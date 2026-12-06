@@ -21,6 +21,7 @@ export default function PoolPage() {
     lang: "de",
     term: "",
     translationUk: "",
+    gender: "",
     // For natural language
     synonymTarget: "",
     // For programming
@@ -79,12 +80,11 @@ export default function PoolPage() {
         throw new Error(errorData.message || "Server error");
       }
 
-      const data = await res.json();
       setStatus({
         type: "success",
-        text: t("pool.successMsg", "Successfully added! ID: {{id}}", {
-          id: data.id,
-        }),
+        text: "Success", // fallback
+        term: form.term,
+        id: data.id,
       });
 
       // Reset form fields
@@ -92,6 +92,7 @@ export default function PoolPage() {
         ...form,
         term: "",
         translationUk: "",
+        gender: "",
         synonymTarget: "",
         equivalentTarget: "",
       });
@@ -282,7 +283,17 @@ export default function PoolPage() {
           </button>
 
           {status && (
-            <div className={`pool-status ${status.type}`}>{status.text}</div>
+            <div className={`pool-status ${status.type}`}>
+              {status.type === "success" ? (
+                <span>
+                  ✅ {t("pool.addedSuccess", "Successfully added:")}{" "}
+                  <strong>{status.term}</strong> ({t("pool.idLabel", "ID")}:{" "}
+                  {status.id})
+                </span>
+              ) : (
+                status.text
+              )}
+            </div>
           )}
         </form>
       </div>

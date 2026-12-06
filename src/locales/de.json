@@ -329,6 +329,8 @@
     "submitting": "Wird gesendet...",
     "successMsg": "Erfolgreich hinzugefügt! ID: {{id}}",
     "errorMsg": "Fehler beim Senden.",
-    "gender": "Artikel / Genus"
+    "gender": "Artikel / Genus",
+    "addedSuccess": "Erfolgreich hinzugefügt:",
+    "idLabel": "ID"
   }
 }

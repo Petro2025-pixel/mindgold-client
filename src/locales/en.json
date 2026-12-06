@@ -331,6 +331,8 @@
     "errorMsg": "Failed to submit.",
     "myRecent": "My Recent Submissions",
     "noRecent": "You haven't added anything yet.",
-    "gender": "Article / Gender"
+    "gender": "Article / Gender",
+    "addedSuccess": "Successfully added:",
+    "idLabel": "ID"
   }
 }
