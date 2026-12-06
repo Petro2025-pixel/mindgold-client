@@ -337,7 +337,8 @@
     "errorMsg": "Fehler beim Senden.",
     "gender": "Artikel / Genus",
     "addedSuccess": "Erfolgreich hinzugefügt:",
-    "idLabel": "ID"
+    "idLabel": "ID",
+    "category": "Kategorie / Thema"
   },
   "dictionary": {
     "loading": "Wörterbuch wird geladen...",

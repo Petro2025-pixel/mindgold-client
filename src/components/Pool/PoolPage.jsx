@@ -22,6 +22,7 @@ export default function PoolPage() {
     term: "",
     translationUk: "",
     gender: "",
+    category: "general",
     // For natural language
     synonymTarget: "",
     // For programming
@@ -162,17 +163,12 @@ export default function PoolPage() {
 
           {/* Term */}
           <div className="pool-form-group">
-            <label>{t("pool.term", "Term / Word")} *</label>
+            <label>{t("pool.category", "Category / Topic")}</label>
             <input
               type="text"
-              required
-              placeholder={
-                form.domain === "natural"
-                  ? "e.g., Küche"
-                  : "e.g., Array.prototype.map"
-              }
-              value={form.term}
-              onChange={(e) => setForm({ ...form, term: e.target.value })}
+              placeholder="e.g., Kitchen, B1, C# OOP"
+              value={form.category}
+              onChange={(e) => setForm({ ...form, category: e.target.value })}
             />
           </div>
 

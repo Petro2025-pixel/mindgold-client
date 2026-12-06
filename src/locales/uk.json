@@ -340,7 +340,8 @@
     "errorMsg": "Помилка при відправці.",
     "gender": "Артикль / Рід",
     "addedSuccess": "Успішно додано:",
-    "idLabel": "ID"
+    "idLabel": "ID",
+    "category": "Категорія / Тема"
   },
   "dictionary": {
     "loading": "Завантаження словника...",

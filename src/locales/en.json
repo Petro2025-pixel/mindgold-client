@@ -339,7 +339,8 @@
     "noRecent": "You haven't added anything yet.",
     "gender": "Article / Gender",
     "addedSuccess": "Successfully added:",
-    "idLabel": "ID"
+    "idLabel": "ID",
+    "category": "Category / Topic"
   },
   "dictionary": {
     "loading": "Loading dictionary...",
