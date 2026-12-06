@@ -345,6 +345,18 @@
     "loading": "Loading dictionary...",
     "empty": "Your dictionary is empty. Add some words in the Pool!",
     "allLangs": "All languages",
-    "relations": "Relations:"
+    "relations": "Relations:",
+    "search": "Search words...",
+    "viewGrid": "Grid",
+    "viewList": "List",
+    "approve": "Approve",
+    "pending": "Pending",
+    "delete": "Delete",
+    "deleteTitle": "Delete Entry?",
+    "deleteConfirmText": "Are you sure you want to delete",
+    "deleteWarning": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "deleteBtn": "Delete",
+    "clickToSearch": "Click to search"
   }
 }

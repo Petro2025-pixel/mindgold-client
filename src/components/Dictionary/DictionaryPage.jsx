@@ -1,84 +1,147 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { apiFetch } from "../../api/client";
+import { useAuth } from "../../context/AuthContext";
 import { Breadcrumb } from "../Breadcrumb/Breadcrumb";
+import { Modal } from "../Modal/Modal";
 import "./Dictionary.css";
 
 /**
- * DictionaryPage — displays all dictionary entries (words and concepts).
- * Renders a grid of cards with color-coded genders and relation chips.
+ * DictionaryPage — displays all dictionary entries.
+ * Supports filtering, searching, grid/list view modes, and admin actions (approve/delete).
  *
  * @component
  * @returns {JSX.Element}
  */
 export default function DictionaryPage() {
   const { t } = useTranslation();
+  const { user } = useAuth();
+
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [filterLang, setFilterLang] = useState("");
 
-  useEffect(() => {
+  // Filters & View Modes
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterLang, setFilterLang] = useState("");
+  const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
+
+  // Modal State for Deletion
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
+  /**
+   * Fetches submissions from the API.
+   */
+  const fetchItems = () => {
     setLoading(true);
     apiFetch("/submissions")
       .then((r) => {
         if (!r.ok) throw new Error("Failed to load dictionary");
         return r.json();
       })
-      .then((data) => {
-        setItems(data.items || []);
-      })
+      .then((data) => setItems(data.items || []))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchItems();
   }, []);
 
-  // Filter items by language
-  const filteredItems = filterLang
-    ? items.filter((item) => item.lang === filterLang)
-    : items;
+  /**
+   * Handles the deletion of a dictionary entry.
+   */
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    try {
+      await apiFetch(`/submissions/${deleteTarget._id}`, { method: "DELETE" });
+      setItems(items.filter((i) => i._id !== deleteTarget._id));
+      setDeleteTarget(null);
+    } catch (err) {
+      alert(`Delete failed: ${err.message}`);
+    }
+  };
 
-  if (loading) {
+  /**
+   * Approves a pending submission.
+   * @param {string} id - The submission ID.
+   */
+  const handleApprove = async (id) => {
+    try {
+      await apiFetch(`/submissions/${id}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "approved" }),
+      });
+      setItems(
+        items.map((i) => (i._id === id ? { ...i, status: "approved" } : i)),
+      );
+    } catch (err) {
+      alert(`Approve failed: ${err.message}`);
+    }
+  };
+
+  // Filter items based on search and language
+  const filteredItems = items.filter((item) => {
+    const matchesLang = filterLang ? item.lang === filterLang : true;
+    const matchesSearch = searchTerm
+      ? item.term.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (item.translation?.uk &&
+          item.translation.uk.toLowerCase().includes(searchTerm.toLowerCase()))
+      : true;
+    return matchesLang && matchesSearch;
+  });
+
+  if (loading)
     return (
       <div className="dict-page">
         <div className="dict-status">
-          {t("dictionary.loading", "Завантаження...")}
+          {t("dictionary.loading", "Loading...")}
         </div>
       </div>
     );
-  }
-
-  if (error) {
+  if (error)
     return (
       <div className="dict-page">
         <div className="dict-status error">{error}</div>
       </div>
     );
-  }
 
   return (
     <div className="dict-page">
       <Breadcrumb
         items={[
-          { label: t("menu.title", "Головна"), to: "/" },
-          { label: t("menu.dictionary.title", "Словник"), to: "/dictionary" },
+          { label: t("menu.title", "Home"), to: "/" },
+          {
+            label: t("menu.dictionary.title", "Dictionary"),
+            to: "/dictionary",
+          },
         ]}
       />
 
       <header className="dict-header">
         <h1 className="dict-title">
-          📖 {t("menu.dictionary.title", "Мій Словник")}
+          📖 {t("menu.dictionary.title", "My Dictionary")}
         </h1>
         <p className="dict-subtitle">
-          {t("menu.dictionary.desc", "Ваш персональний словник термінів")}
+          {t("menu.dictionary.desc", "Your personal vocabulary")}
         </p>
       </header>
 
-      <div className="dict-filters">
+      {/* Controls */}
+      <div className="dict-controls">
+        <input
+          type="text"
+          placeholder={t("dictionary.search", "Search words...")}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="dict-search"
+        />
         <select
           value={filterLang}
           onChange={(e) => setFilterLang(e.target.value)}
+          className="dict-select"
         >
-          <option value="">{t("dictionary.allLangs", "Всі мови")}</option>
+          <option value="">{t("dictionary.allLangs", "All languages")}</option>
           <option value="de">Deutsch</option>
           <option value="uk">Українська</option>
           <option value="en">English</option>
@@ -86,23 +149,61 @@ export default function DictionaryPage() {
           <option value="csharp">C#</option>
           <option value="python">Python</option>
         </select>
+
+        <div className="view-toggle">
+          <button
+            className={viewMode === "grid" ? "active" : ""}
+            onClick={() => setViewMode("grid")}
+          >
+            {t("dictionary.viewGrid", "Grid")}
+          </button>
+          <button
+            className={viewMode === "list" ? "active" : ""}
+            onClick={() => setViewMode("list")}
+          >
+            {t("dictionary.viewList", "List")}
+          </button>
+        </div>
       </div>
 
       {filteredItems.length === 0 ? (
         <div className="dict-status">
-          {t("dictionary.empty", "Словник поки порожній.")}
+          {t("dictionary.empty", "No entries found.")}
         </div>
       ) : (
-        <div className="dict-grid">
+        <div className={viewMode === "grid" ? "dict-grid" : "dict-list"}>
           {filteredItems.map((item) => (
-            <div key={item._id} className="dict-card">
+            <div
+              key={item._id}
+              className={viewMode === "grid" ? "dict-card" : "dict-row"}
+            >
               <div className="dict-card-header">
                 <span className="dict-badge">{item.lang.toUpperCase()}</span>
-                <span className="dict-status-badge">{item.status}</span>
+
+                {/* Admin Actions */}
+                {user?.role === "admin" && (
+                  <div className="dict-actions">
+                    {item.status === "pending" && (
+                      <button
+                        className="btn-approve"
+                        onClick={() => handleApprove(item._id)}
+                        title={t("dictionary.approve", "Approve")}
+                      >
+                        ✅ {t("dictionary.pending", "Pending")}
+                      </button>
+                    )}
+                    <button
+                      className="btn-delete"
+                      onClick={() => setDeleteTarget(item)}
+                      title={t("dictionary.delete", "Delete")}
+                    >
+                      🗑️
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div className="dict-card-body">
-                {/* Term with color coding based on gender */}
                 <h3 className={`dict-term text-${item.gender || "default"}`}>
                   {item.gender && item.gender !== "die_pl"
                     ? `${item.gender} `
@@ -111,34 +212,27 @@ export default function DictionaryPage() {
                       : ""}
                   {item.term}
                 </h3>
-
-                {/* Translation */}
                 {item.translation && item.translation.uk && (
                   <p className="dict-translation">{item.translation.uk}</p>
                 )}
-
-                {/* Definition (if exists) */}
-                {item.definition && (
-                  <p className="dict-definition">{item.definition}</p>
-                )}
               </div>
 
-              {/* Relations */}
+              {/* Clickable Relations */}
               {item.relations && item.relations.length > 0 && (
                 <div className="dict-card-footer">
                   <span className="dict-relations-label">
-                    {t("dictionary.relations", "Зв'язки:")}
+                    {t("dictionary.relations", "Relations:")}
                   </span>
                   <div className="dict-relations-list">
                     {item.relations.map((rel, idx) => (
-                      <span key={idx} className="dict-relation-chip">
-                        {rel.type === "SYNONYM"
-                          ? "🟰"
-                          : rel.type === "EQUIVALENT_IN"
-                            ? "⇄"
-                            : "🔗"}{" "}
-                        {rel.target}
-                      </span>
+                      <button
+                        key={idx}
+                        className="dict-relation-chip"
+                        onClick={() => setSearchTerm(rel.target)}
+                        title={t("dictionary.clickToSearch", "Click to search")}
+                      >
+                        {rel.type === "SYNONYM" ? "🟰" : "🔗"} {rel.target}
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -146,6 +240,40 @@ export default function DictionaryPage() {
             </div>
           ))}
         </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deleteTarget && (
+        <Modal
+          isOpen={!!deleteTarget}
+          onClose={() => setDeleteTarget(null)}
+          title={t("dictionary.deleteTitle", "Delete Entry?")}
+        >
+          <p className="modal-text-primary">
+            {t(
+              "dictionary.deleteConfirmText",
+              "Are you sure you want to delete",
+            )}{" "}
+            <strong>{deleteTarget.term}</strong>?
+          </p>
+          <p className="modal-text-muted">
+            {t("dictionary.deleteWarning", "This action cannot be undone.")}
+          </p>
+          <div className="modal-actions">
+            <button
+              className="btn-modal btn-modal-cancel"
+              onClick={() => setDeleteTarget(null)}
+            >
+              {t("dictionary.cancel", "Cancel")}
+            </button>
+            <button
+              className="btn-modal btn-modal-danger"
+              onClick={handleDelete}
+            >
+              {t("dictionary.deleteBtn", "Delete")}
+            </button>
+          </div>
+        </Modal>
       )}
     </div>
   );

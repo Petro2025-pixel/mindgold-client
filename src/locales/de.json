@@ -343,6 +343,18 @@
     "loading": "Wörterbuch wird geladen...",
     "empty": "Ihr Wörterbuch ist leer. Fügen Sie Wörter im Pool hinzu!",
     "allLangs": "Alle Sprachen",
-    "relations": "Verknüpfungen:"
+    "relations": "Verknüpfungen:",
+    "search": "Wörter suchen...",
+    "viewGrid": "Raster",
+    "viewList": "Liste",
+    "approve": "Genehmigen",
+    "pending": "Ausstehend",
+    "delete": "Löschen",
+    "deleteTitle": "Eintrag löschen?",
+    "deleteConfirmText": "Sind Sie sicher, dass Sie löschen möchten",
+    "deleteWarning": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "cancel": "Abbrechen",
+    "deleteBtn": "Löschen",
+    "clickToSearch": "Klicken zum Suchen"
   }
 }

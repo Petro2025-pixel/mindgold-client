@@ -114,3 +114,13 @@
   margin: 0 0 8px 0;
   line-height: 1.4;
 }
+
+.btn-modal-danger {
+  background-color: #e74c3c;
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.btn-modal-danger:hover {
+  background-color: #c0392b;
+}
