@@ -108,7 +108,7 @@ export default function DictionaryPage() {
 
   return (
     <div className="dict-page">
-      <Breadcrumb
+      {/* <Breadcrumb
         items={[
           { label: t("menu.title", "Home"), to: "/" },
           {
@@ -116,7 +116,7 @@ export default function DictionaryPage() {
             to: "/dictionary",
           },
         ]}
-      />
+      /> */}
 
       <header className="dict-header">
         <h1 className="dict-title">
