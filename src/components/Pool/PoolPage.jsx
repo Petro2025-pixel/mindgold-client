@@ -164,10 +164,26 @@ export default function PoolPage() {
 
           {/* Term */}
           <div className="pool-form-group">
+            <label>{t("pool.term", "Term / Word")} *</label>
+            <input
+              type="text"
+              required
+              placeholder={
+                form.domain === "natural"
+                  ? "e.g., Küche"
+                  : "e.g., Array.prototype.map"
+              }
+              value={form.term}
+              onChange={(e) => setForm({ ...form, term: e.target.value })}
+            />
+          </div>
+
+          {/* Category */}
+          <div className="pool-form-group">
             <label>{t("pool.category", "Category / Topic")}</label>
             <input
               type="text"
-              placeholder="e.g., Kitchen, B1, C# OOP"
+              placeholder="e.g., Möbel, B1, C# OOP"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
             />
