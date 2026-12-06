@@ -19,6 +19,7 @@ import EditorPage from "./components/Editor/EditorPage";
 import CheatSheetCategories from "./components/CheatSheet/CheatSheetCategories";
 import CheatSheetQuizList from "./components/CheatSheet/CheatSheetQuizList";
 import CheatSheetQuiz from "./components/CheatSheet/CheatSheetQuiz";
+import PoolPage from "./components/Pool/PoolPage";
 import { AuthProvider } from "./context/AuthContext";
 import "./index.css";
 
@@ -100,7 +101,7 @@ export default function App() {
               element={<CheatSheetQuizList />}
             />
             <Route path="/cheatsheet/:slug" element={<CheatSheetQuiz />} />
-
+            <Route path="/pool" element={<PoolPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
