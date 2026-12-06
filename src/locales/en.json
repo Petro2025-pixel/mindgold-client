@@ -64,6 +64,12 @@
       "title": "CheatSheet",
       "desc": "Quick access to reference materials and hints on completed topics.",
       "action": "Inspect Data"
+    },
+    "pool": {
+      "badge": "Vocabulary",
+      "title": "Contribution Pool",
+      "desc": "Add new terms, link concepts, and build your own dictionary.",
+      "action": "Open Pool"
     }
   },
   "footer": {
@@ -303,5 +309,27 @@
     "answer": "Answer",
     "prev": "Previous",
     "next": "Next"
+  },
+  "pool": {
+    "authRequired": "Please sign in to submit new terms.",
+    "title": "Contribution Pool",
+    "subtitle": "Add a new term or concept. It will be reviewed by an admin.",
+    "domain": "Domain",
+    "domainNatural": "Natural Language",
+    "domainProg": "Programming",
+    "lang": "Language",
+    "term": "Term / Word",
+    "translation": "Translation (Ukrainian)",
+    "relationsTitle": "Link to another concept",
+    "synonym": "Synonym / See also",
+    "equivalentType": "Relation Type",
+    "targetLang": "Target Language",
+    "targetTerm": "Target Concept",
+    "submitBtn": "Add to Pool",
+    "submitting": "Submitting...",
+    "successMsg": "Successfully added! ID: {{id}}",
+    "errorMsg": "Failed to submit.",
+    "myRecent": "My Recent Submissions",
+    "noRecent": "You haven't added anything yet."
   }
 }

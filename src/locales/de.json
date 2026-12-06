@@ -64,6 +64,12 @@
       "title": "Spickzettel",
       "desc": "Schneller Zugriff auf Referenzmaterialien und Hinweise zu absolvierten Themen.",
       "action": "Daten prüfen"
+    },
+    "pool": {
+      "badge": "Wortschatz",
+      "title": "Beitrags-Pool",
+      "desc": "Fügen Sie neue Begriffe hinzu, verknüpfen Sie Konzepte und erstellen Sie Ihr eigenes Wörterbuch.",
+      "action": "Pool öffnen"
     }
   },
   "footer": {
@@ -303,5 +309,25 @@
     "answer": "Antwort",
     "prev": "Zurück",
     "next": "Weiter"
+  },
+  "pool": {
+    "authRequired": "Bitte melden Sie sich an, um neue Begriffe hinzuzufügen.",
+    "title": "Beitrags-Pool",
+    "subtitle": "Fügen Sie einen neuen Begriff oder ein Konzept hinzu. Es wird von einem Administrator überprüft.",
+    "domain": "Bereich",
+    "domainNatural": "Natürliche Sprache",
+    "domainProg": "Programmierung",
+    "lang": "Sprache",
+    "term": "Begriff / Wort",
+    "translation": "Übersetzung (Ukrainisch)",
+    "relationsTitle": "Mit einem anderen Konzept verknüpfen",
+    "synonym": "Synonym / Siehe auch",
+    "equivalentType": "Beziehungstyp",
+    "targetLang": "Zielsprache",
+    "targetTerm": "Zielkonzept",
+    "submitBtn": "Zum Pool hinzufügen",
+    "submitting": "Wird gesendet...",
+    "successMsg": "Erfolgreich hinzugefügt! ID: {{id}}",
+    "errorMsg": "Fehler beim Senden."
   }
 }
