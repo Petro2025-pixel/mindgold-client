@@ -79,7 +79,7 @@ export default function PoolPage() {
         const errorData = await res.json();
         throw new Error(errorData.message || "Server error");
       }
-
+      const data = await res.json();
       setStatus({
         type: "success",
         text: "Success", // fallback
