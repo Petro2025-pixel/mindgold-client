@@ -26,8 +26,28 @@ export default function PoolPage() {
     lang: "de",
     term: location.state?.prefillTerm || "",
     translationUk: "",
-    gender: "",
     category: "general",
+    partOfSpeech: "noun", // 'noun' | 'verb' | 'adjective' | 'preposition'
+
+    // German specifics
+    gender: "",
+    isReflexive: false,
+    verbPreposition: "",
+    grammaticalCase: "",
+    adjectiveDeclension: "",
+
+    // Common (German nouns/adjectives)
+    genitiveSingular: "",
+    nominativePlural: "",
+    comparative: "",
+    superlative: "",
+
+    // English specifics (future)
+    isIrregularVerb: false,
+    pastSimple: "",
+    pastParticiple: "",
+
+    // Relations
     synonymTarget: "",
     equivalentTarget: "",
     equivalentLang: "js",
@@ -53,8 +73,22 @@ export default function PoolPage() {
             lang: data.lang || "de",
             term: data.term || "",
             translationUk: data.translation?.uk || "",
-            gender: data.gender || "",
             category: data.category || "general",
+            partOfSpeech: data.partOfSpeech || "noun",
+
+            // German
+            gender: data.gender || "",
+            isReflexive: data.isReflexive || false,
+            verbPreposition: data.verbPreposition || "",
+            grammaticalCase: data.grammaticalCase || "",
+            adjectiveDeclension: data.adjectiveDeclension || "",
+
+            // Common
+            genitiveSingular: data.genitiveSingular || "",
+            nominativePlural: data.nominativePlural || "",
+            comparative: data.comparative || "",
+            superlative: data.superlative || "",
+
             synonymTarget: data.relations?.[0]?.target || "",
             equivalentTarget: "",
             equivalentLang: "js",
@@ -100,6 +134,15 @@ export default function PoolPage() {
       translation: form.translationUk ? { uk: form.translationUk } : {},
       relations: relations,
       gender: form.gender || null,
+      partOfSpeech: form.partOfSpeech,
+      isReflexive: form.isReflexive,
+      verbPreposition: form.verbPreposition || null,
+      grammaticalCase: form.grammaticalCase || null,
+      adjectiveDeclension: form.adjectiveDeclension || null,
+      genitiveSingular: form.genitiveSingular || null,
+      nominativePlural: form.nominativePlural || null,
+      comparative: form.comparative || null,
+      superlative: form.superlative || null,
     };
 
     try {
@@ -234,28 +277,234 @@ export default function PoolPage() {
               onChange={(e) => setForm({ ...form, category: e.target.value })}
             />
           </div>
-
+          {/* Part of Speech selector (always visible for natural languages) */}
           {form.domain === "natural" && (
             <div className="pool-form-group">
-              <label>{t("pool.gender", "Артикль / Рід")}</label>
+              <label>{t("pool.partOfSpeech", "Part of Speech")}</label>
               <select
-                value={form.gender || ""}
-                onChange={(e) => setForm({ ...form, gender: e.target.value })}
+                value={form.partOfSpeech}
+                onChange={(e) =>
+                  setForm({ ...form, partOfSpeech: e.target.value })
+                }
               >
-                <option value="">{t("pool.genderNone", "No article")}</option>
-                <option value="der">
-                  {t("pool.genderDer", "der (Masculine)")}
+                <option value="noun">{t("pool.posNoun", "Noun")}</option>
+                <option value="verb">{t("pool.posVerb", "Verb")}</option>
+                <option value="adjective">
+                  {t("pool.posAdj", "Adjective")}
                 </option>
-                <option value="die">
-                  {t("pool.genderDie", "die (Feminine)")}
-                </option>
-                <option value="das">
-                  {t("pool.genderDas", "das (Neuter)")}
-                </option>
-                <option value="die_pl">
-                  {t("pool.genderPl", "die (Plural)")}
+                <option value="preposition">
+                  {t("pool.posPrep", "Preposition")}
                 </option>
               </select>
+            </div>
+          )}
+
+          {/* ================= GERMAN GRAMMAR ================= */}
+          {form.domain === "natural" && form.lang === "de" && (
+            <>
+              {/* Noun fields */}
+              {form.partOfSpeech === "noun" && (
+                <div className="pool-relations-box">
+                  <h3 className="pool-relations-title">
+                    {t("pool.nounRules", "Noun Rules (German)")}
+                  </h3>
+                  <div className="pool-form-row">
+                    <div className="pool-form-group">
+                      <label>{t("pool.gender", "Article")}</label>
+                      <select
+                        value={form.gender || ""}
+                        onChange={(e) =>
+                          setForm({ ...form, gender: e.target.value })
+                        }
+                      >
+                        <option value="">-</option>
+                        <option value="der">der</option>
+                        <option value="die">die</option>
+                        <option value="das">das</option>
+                        <option value="die_pl">die (Plural)</option>
+                      </select>
+                    </div>
+                    <div className="pool-form-group">
+                      <label>
+                        {t("pool.genitiveSingular", "Genitiv Singular")}
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., des Tisches"
+                        value={form.genitiveSingular}
+                        onChange={(e) =>
+                          setForm({ ...form, genitiveSingular: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="pool-form-group">
+                    <label>
+                      {t("pool.nominativePlural", "Nominativ Plural")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g., die Tische"
+                      value={form.nominativePlural}
+                      onChange={(e) =>
+                        setForm({ ...form, nominativePlural: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Verb fields */}
+              {form.partOfSpeech === "verb" && (
+                <div className="pool-relations-box">
+                  <h3 className="pool-relations-title">
+                    {t("pool.verbRules", "Verb Rules (German)")}
+                  </h3>
+                  <div
+                    className="pool-form-group"
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: "10px",
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={form.isReflexive}
+                      onChange={(e) =>
+                        setForm({ ...form, isReflexive: e.target.checked })
+                      }
+                      id="isReflexive"
+                    />
+                    <label htmlFor="isReflexive">
+                      {t("pool.isReflexive", "Reflexive (sich)")}
+                    </label>
+                  </div>
+                  <div className="pool-form-row">
+                    <div className="pool-form-group">
+                      <label>{t("pool.preposition", "Preposition")}</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., auf"
+                        value={form.verbPreposition}
+                        onChange={(e) =>
+                          setForm({ ...form, verbPreposition: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="pool-form-group">
+                      <label>{t("pool.case", "Case")}</label>
+                      <select
+                        value={form.grammaticalCase}
+                        onChange={(e) =>
+                          setForm({ ...form, grammaticalCase: e.target.value })
+                        }
+                      >
+                        <option value="">-</option>
+                        <option value="Akkusativ">Akkusativ</option>
+                        <option value="Dativ">Dativ</option>
+                        <option value="Genitiv">Genitiv</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Adjective fields */}
+              {form.partOfSpeech === "adjective" && (
+                <div className="pool-relations-box">
+                  <h3 className="pool-relations-title">
+                    {t("pool.adjRules", "Adjective Rules (German)")}
+                  </h3>
+                  <div className="pool-form-row">
+                    <div className="pool-form-group">
+                      <label>{t("pool.declension", "Declension")}</label>
+                      <select
+                        value={form.adjectiveDeclension}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            adjectiveDeclension: e.target.value,
+                          })
+                        }
+                      >
+                        <option value="">-</option>
+                        <option value="stark">Strong</option>
+                        <option value="schwach">Weak</option>
+                        <option value="gemischt">Mixed</option>
+                      </select>
+                    </div>
+                    <div className="pool-form-group">
+                      <label>{t("pool.comparative", "Comparative")}</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., schneller"
+                        value={form.comparative}
+                        onChange={(e) =>
+                          setForm({ ...form, comparative: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="pool-form-group">
+                      <label>{t("pool.superlative", "Superlative")}</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., am schnellsten"
+                        value={form.superlative}
+                        onChange={(e) =>
+                          setForm({ ...form, superlative: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Preposition fields */}
+              {form.partOfSpeech === "preposition" && (
+                <div className="pool-relations-box">
+                  <h3 className="pool-relations-title">
+                    {t("pool.prepRules", "Preposition Rules (German)")}
+                  </h3>
+                  <div className="pool-form-group">
+                    <label>{t("pool.case", "Case")}</label>
+                    <select
+                      value={form.grammaticalCase}
+                      onChange={(e) =>
+                        setForm({ ...form, grammaticalCase: e.target.value })
+                      }
+                    >
+                      <option value="">-</option>
+                      <option value="Akkusativ">Akkusativ</option>
+                      <option value="Dativ">Dativ</option>
+                      <option value="Genitiv">Genitiv</option>
+                      <option value="Wechsel">Wechsel (Akk/Dat)</option>
+                    </select>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* ================= ENGLISH GRAMMAR (future) ================= */}
+          {form.domain === "natural" && form.lang === "en" && (
+            <div className="pool-relations-box">
+              <h3 className="pool-relations-title">
+                {t("pool.engRules", "English Rules")}
+              </h3>
+              <p
+                style={{
+                  fontSize: "0.85rem",
+                  color: "#8a8da0",
+                  marginBottom: "10px",
+                }}
+              >
+                {t(
+                  "pool.engRulesHint",
+                  "English grammar fields are under development.",
+                )}
+              </p>
+              {/* Здесь позже появятся поля для английского (V2, V3, Phrasal Verbs) */}
             </div>
           )}
 
