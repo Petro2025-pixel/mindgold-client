@@ -380,6 +380,23 @@ export default function PoolPage() {
                       {t("pool.isReflexive", "Reflexive (sich)")}
                     </label>
                   </div>
+
+                  <div className="pool-form-group">
+                    <label>
+                      {t("pool.auxiliaryVerb", "Auxiliary Verb (Perfekt)")}
+                    </label>
+                    <select
+                      value={form.auxiliaryVerb || ""}
+                      onChange={(e) =>
+                        setForm({ ...form, auxiliaryVerb: e.target.value })
+                      }
+                    >
+                      <option value="">-</option>
+                      <option value="haben">haben</option>
+                      <option value="sein">sein</option>
+                    </select>
+                  </div>
+
                   <div className="pool-form-row">
                     <div className="pool-form-group">
                       <label>{t("pool.preposition", "Preposition")}</label>
@@ -504,7 +521,6 @@ export default function PoolPage() {
                   "English grammar fields are under development.",
                 )}
               </p>
-              {/* Здесь позже появятся поля для английского (V2, V3, Phrasal Verbs) */}
             </div>
           )}
 

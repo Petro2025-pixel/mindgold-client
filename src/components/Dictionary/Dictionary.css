@@ -325,3 +325,10 @@
 .btn-edit:hover {
     transform: scale(1.1);
 }
+
+.dict-grammar {
+    font-size: 0.85rem;
+    color: #f1c40f;
+    margin: 0 0 4px 0;
+    font-family: ui-monospace, monospace;
+}

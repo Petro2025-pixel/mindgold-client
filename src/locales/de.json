@@ -349,7 +349,8 @@
     "genderDer": "der (Maskulinum)",
     "genderDie": "die (Femininum)",
     "genderDas": "das (Neutrum)",
-    "genderPl": "die (Plural)"
+    "genderPl": "die (Plural)",
+    "auxiliaryVerb": "Hilfsverb (Perfekt)"
   },
   "dictionary": {
     "loading": "Wörterbuch wird geladen...",

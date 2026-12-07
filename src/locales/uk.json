@@ -352,7 +352,8 @@
     "genderDer": "der (Чоловічий)",
     "genderDie": "die (Жіночий)",
     "genderDas": "das (Середній)",
-    "genderPl": "die (Множина)"
+    "genderPl": "die (Множина)",
+    "auxiliaryVerb": "Допоміжне дієслово (Perfekt)"
   },
   "dictionary": {
     "loading": "Завантаження словника...",

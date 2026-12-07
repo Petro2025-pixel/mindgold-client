@@ -167,7 +167,6 @@ export default function DictionaryPage() {
           <option value="python">Python</option>
         </select>
 
-        {/* Category Filter (НОВОЕ) */}
         <select
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}
@@ -212,7 +211,7 @@ export default function DictionaryPage() {
             >
               <div className="dict-card-header">
                 <span className="dict-badge">{item.lang.toUpperCase()}</span>
-                {/* Показываем категорию, если она есть */}
+
                 {item.category && item.category !== "general" && (
                   <span className="dict-category-badge">{item.category}</span>
                 )}
@@ -248,6 +247,7 @@ export default function DictionaryPage() {
 
               <div className="dict-card-body">
                 <h3 className={`dict-term text-${item.gender || "default"}`}>
+                  {item.isReflexive ? "sich " : ""}
                   {item.gender && item.gender !== "die_pl"
                     ? `${item.gender} `
                     : item.gender === "die_pl"
@@ -255,6 +255,27 @@ export default function DictionaryPage() {
                       : ""}
                   {item.term}
                 </h3>
+
+                {item.lang === "de" &&
+                  item.partOfSpeech === "verb" &&
+                  item.verbPreposition && (
+                    <p className="dict-grammar">
+                      + {item.verbPreposition} ({item.grammaticalCase})
+                    </p>
+                  )}
+                {item.lang === "de" &&
+                  item.partOfSpeech === "verb" &&
+                  item.auxiliaryVerb && (
+                    <p className="dict-grammar">
+                      Perfekt: {item.auxiliaryVerb}
+                    </p>
+                  )}
+
+                {item.lang === "de" &&
+                  item.partOfSpeech === "noun" &&
+                  item.nominativePlural && (
+                    <p className="dict-grammar">Pl: {item.nominativePlural}</p>
+                  )}
                 {item.translation && item.translation.uk && (
                   <p className="dict-translation">{item.translation.uk}</p>
                 )}
